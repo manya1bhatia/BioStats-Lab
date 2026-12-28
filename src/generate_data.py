@@ -11,7 +11,7 @@ concentrations = np.random.normal(loc=15, scale=3, size=10000)     #loc - mean ,
 sample_mean = np.mean(concentrations)
 sample_std = np.std(concentrations) 
 distribution = stats.norm(loc=sample_mean, scale=sample_std)
-values = np.linspace(sample_mean - 4*sample_std, sample_mean + 4*sample_std, 100)   #for plotting the distribution easily
+values = np.linspace(sample_mean - 4*sample_std, sample_mean + 4*sample_std, 10000)   #for plotting the distribution easily
 prob_density = distribution.pdf(values)
 print(plt.hist(concentrations, bins=40, density=True,  color='blue', edgecolor='black', label='Histogram of IL-1B Concentrations'))
 print(plt.plot(values, prob_density))
