@@ -27,7 +27,7 @@ data = pd.DataFrame({
     'Collection_Date': collection_dates
 })
 #saving to CSV
-data.to_csv('hypothetical_biomarker_data.csv', index=False)
+data.to_csv('hypothetical_biomarker_data.csv', index=False)     #not write index to CSV
 print("dataset generated successfully.")
 print(data.head())
 print("dataset description:")
