@@ -96,7 +96,7 @@ git clone https://github.com/manya1bhatia/BioStats-Lab
 cd biostats-lab
 ```
 
-Replace `https://github.com/manya1bhatia/BioStats-Lab` with your actual repository URL.
+
 
 ### 2. Create a virtual environment
 
