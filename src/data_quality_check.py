@@ -35,3 +35,40 @@ conflicting_ids = measurements_counts[
 ]
 
 print(conflicting_ids)
+# ----------------------------------
+# DATA QUALITY FLAGGING
+# ----------------------------------
+def find_conflicting_samples(dataframe):
+
+    # Select biomarker columns
+    biomarker_columns = [
+        "IL-1B_Concentration",
+        "AMMP8_Concentration",
+        "MIP1A_Concentration"
+    ]
+    # Count unique measurements per Sample_ID
+    measurement_counts = dataframe.groupby(
+        "Sample_ID"
+    )[biomarker_columns].nunique()
+    # Identify samples with conflicting measurements
+    conflicting_ids = measurement_counts[
+        measurement_counts.gt(1).any(axis=1)
+    ]
+    # Retrieve all records belonging to conflicting samples
+    flagged_records = dataframe[
+        dataframe["Sample_ID"].isin(conflicting_ids.index)
+    ].copy()
+    # Add an issue description
+    flagged_records["Issue"] = "Conflicting biomarker measurements"
+
+    return flagged_records
+# Run the flagging function
+flagged_records = find_conflicting_samples(df)
+
+print("\nFlagged records:")
+print(flagged_records)
+
+# Save flagged records separately
+flagged_records.to_csv("flagged_records.csv", index=False)
+
+print("\nFlagged records saved successfully!")
